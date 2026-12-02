@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-02
+
+**The Dutch builder now writes the description you pass to `addAdditionalDocumentReference()`**, so the generated XML changes for a caller who passes one and this is a minor release. Two additions help a host app write an endpoint and a PDF attachment without code of its own. The new sample documents pass the official OpenPEPPOL rules, release 2026.5, offline, at Ecosio and at the Dutch Peppol authority.
+
+### Added
+- **`Identifiers\EndpointId`**, the electronic address of a party (BT-34, BT-49) with its scheme from the EAS code list. `EndpointId::for($country, registration:, vat:, gln:)` picks the KvK number (0106) or the Belgian enterprise number (0208, also read from a Belgian VAT number), then the VAT number under the VAT scheme of the country (9944 for the Netherlands, 9930 for Germany and so on), then the GLN (0088). The factories `kvk()`, `oin()`, `belgianEnterpriseNumber()`, `gln()` and `vat()` check the format rule PEPPOL runs on each scheme (PEPPOL-COMMON-R054, R055, R043, R040, R056-1) and throw an exception naming it. Nothing is padded, cut or generated: a host app that filled the endpoint with a made up number to get past PEPPOL-EN16931-R010 sent the receiver an identity that was not the customer's. `tryFor()` returns null with the reasons instead of throwing. What you do: build the endpoint with `EndpointId::for()` and pass `$endpoint->id` and `$endpoint->schemeId` to the party methods.
+- **`addEmbeddedDocument($id, $content, $mimeCode, $filename, $description)`** on both builders, to embed a file such as the invoice PDF as an additional supporting document (BG-24, BT-125). It base64 encodes the file, accepts only the mime codes of PEPPOL-EN16931-CL001 (`EMBEDDED_MIME_CODES`), refuses an empty reference (BR-52), file or file name, and puts the element in schema order, also on the Belgian builder when the parties are already there. What you do: replace code that inserts an `AdditionalDocumentReference` into the generated XML with this method.
+
+### Changed
+- The example data in `examples/nl/test_data.php` and `examples/be/test_data.php` is invented throughout: company names, addresses, VAT numbers, KvK numbers and the IBAN. It held the details of a real company. The VAT numbers pass the Dutch 11 check and the IBAN is the standard example number, so the samples still validate. What you do: nothing, unless you used the example data in your own tests.
+- The Dutch `addAdditionalDocumentReference($id, $documentType)` writes `$documentType` as the supporting document description (BT-123), as the Belgian builder already did. Before, it ignored it. What you do: nothing, unless you passed a value you did not want in the document; pass `null` then.
+
 ## [1.13.0] - 2026-10-08
 
 **A credit note without a reference to the credited invoice is now decided by the supplier country, and the credit note rules of this package have new ids**, so this is a minor release. A Belgian supplier can send such a credit note, which PEPPOL accepts; a Dutch supplier still cannot (NL-R-001). The sample credit notes pass the official OpenPEPPOL rules, release 2026.5, offline and at Ecosio.
@@ -492,7 +504,8 @@ _Never released on its own; these changes are part of the next release._
 - Laravel Service Provider
 - Example code
 
-[Unreleased]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.11.1...v1.12.0
 [1.11.1]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.11.0...v1.11.1

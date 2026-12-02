@@ -29,10 +29,13 @@ addInvoiceHeader(string $invoiceNumber, $issueDate, $dueDate): self
 addAccountingCost(string $value): self                 // BT-19, optional
 addBuyerReference(?string $buyerRef = 'BUYER_REF'): self
 addOrderReference(string $orderNumber = 'PO-001'): self
-addAdditionalDocumentReference(string $id, ?string $documentType = null): self
+addAdditionalDocumentReference(string $id, ?string $documentType = null): self   // BG-24; $documentType is BT-123
+addEmbeddedDocument(string $id, string $content, string $mimeCode, string $filename, ?string $description = null): self
 ```
 
-The same in both builders, with two differences: the Dutch builder ignores `$documentType`, and the Belgian `addBuyerReference()` throws on a credit note. The date arguments have no type declaration in the code; a `YYYY-MM-DD` string or a `\DateTime` is accepted.
+The same in both builders, with one difference: the Belgian `addBuyerReference()` throws on a credit note.
+
+`addEmbeddedDocument()` attaches a file, such as the PDF of the invoice, as an additional supporting document (BG-24) with the file embedded as base64 (BT-125). Pass the file itself, not base64. `$mimeCode` must be one of `EMBEDDED_MIME_CODES` (`application/pdf`, `image/png`, `image/jpeg`, `text/csv` and the two spreadsheet types, PEPPOL-EN16931-CL001); an empty reference (BR-52), file or file name throws. Both builders put it in schema order, behind the references and in front of the parties, whenever you call it. The date arguments have no type declaration in the code; a `YYYY-MM-DD` string or a `\DateTime` is accepted.
 
 ### Parties
 
@@ -314,6 +317,31 @@ checkFullVatNumber(string $fullVatNumber): array
 ```
 
 Needs the `soap` extension. See [VAT numbers](vat-numbers.md).
+
+## `Identifiers\EndpointId`
+
+The electronic address of a party (BT-34, BT-49), to pass to `addAccountingSupplierParty()` and `addAccountingCustomerParty()` as `$endpoint->id` and `$endpoint->schemeId`.
+
+```php
+EndpointId::for(string $country, ?string $registration = null, ?string $vat = null, ?string $gln = null): EndpointId
+EndpointId::tryFor(string $country, ?string $registration = null, ?string $vat = null, ?string $gln = null, ?array &$reasons = null): ?EndpointId
+EndpointId::kvk(string $number): EndpointId                      // 0106, 8 digits (PEPPOL-COMMON-R054)
+EndpointId::oin(string $number): EndpointId                      // 0190, 20 digits (PEPPOL-COMMON-R055)
+EndpointId::belgianEnterpriseNumber(string $number): EndpointId  // 0208, mod 97 (PEPPOL-COMMON-R043)
+EndpointId::gln(string $number): EndpointId                      // 0088, GS1 check digit (PEPPOL-COMMON-R040)
+EndpointId::vat(string $number, string $country): EndpointId     // the VAT scheme of the country, 9944 for NL
+new EndpointId(string $id, string $schemeId)                     // any scheme of the EAS code list
+```
+
+`for()` tries the company registration first (the KvK number for the Netherlands, the enterprise number for Belgium, which it also reads from a Belgian VAT number), then the VAT number under the VAT scheme of the country, then the GLN. Each factory checks the format rule PEPPOL runs on its scheme and throws an `InvalidArgumentException` that names the rule; nothing is padded, cut or made up. When nothing fits, `for()` throws with every reason (PEPPOL-EN16931-R010, R020) and `tryFor()` returns null. `EndpointId::SCHEMES` is the EAS code list, `EndpointId::VAT_SCHEMES` the VAT scheme per country.
+
+```php
+use Darvis\UblPeppol\Identifiers\EndpointId;
+
+$endpoint = EndpointId::for('NL', registration: $customer->kvk, vat: $customer->vat);
+
+$ubl->addAccountingCustomerParty($endpoint->id, $endpoint->schemeId, /* ... */);
+```
 
 ## `CompanyRegistrationService`
 

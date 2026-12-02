@@ -14,6 +14,7 @@ use DOMElement;
  */
 class UblBeBis3Service
 {
+    use Concerns\EmbedsDocuments;
     use Validation\ValidationTrackingTrait;
 
     /**

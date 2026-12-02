@@ -14,6 +14,7 @@ use DOMElement;
  */
 class UblNlBis3Service
 {
+    use Concerns\EmbedsDocuments;
     use Validation\ValidationTrackingTrait;
 
     /**
@@ -869,12 +870,17 @@ class UblNlBis3Service
      * Add an Additional Document Reference to the invoice.
      *
      * @param  string  $id  The identifier of the referenced document.
-     * @param  string|null  $documentType  The type of the referenced document.
+     * @param  string|null  $documentType  The supporting document description (BT-123).
      */
     public function addAdditionalDocumentReference(string $id, ?string $documentType = null): self
     {
         $docRef = $this->addChildElement($this->rootElement, 'cac', 'AdditionalDocumentReference');
         $this->addChildElement($docRef, 'cbc', 'ID', $id);
+
+        // Supporting document description (BT-123), as the Belgian builder writes it.
+        if ($documentType !== null && trim($documentType) !== '') {
+            $this->addChildElement($docRef, 'cbc', 'DocumentDescription', $documentType);
+        }
 
         return $this;
     }

@@ -7,8 +7,8 @@ $invoice = [
         'invoice_number' => 'INV-'.date('Ym').'-001',
         'issue_date' => date('Y-m-d', strtotime('-1 days')),
         'due_date' => date('Y-m-d', strtotime('+30 days')),
-        'buyer_reference' => 'ARVID-REF-001',
-        'order_reference' => 'ARVID-PO-2025-001',
+        'buyer_reference' => 'BUYER-REF-001',
+        'order_reference' => 'PO-2025-001',
     ],
 
     // Supplier information
@@ -16,28 +16,28 @@ $invoice = [
         'endpoint_id' => '87654321',                // e.g., KVK number
         'endpoint_scheme' => '0106',                // 0106 for KVK
         'party_id' => 'SUPPLIER-002',               // Internal reference
-        'name' => 'Darvis ALU',     // Company name
-        'street' => 'Koningin Maximalaan 44',           // Street + number
-        'postal_code' => '1787DA',                 // Postal code
-        'city' => 'Den Helder',                        // City
+        'name' => 'Voorbeeld Leverancier BV', // Company name, invented
+        'street' => 'Voorbeeldstraat 1',       // Street + number
+        'postal_code' => '1000 AA',                // Postal code
+        'city' => 'Amsterdam',                    // City
         'country' => 'NL',                          // Country code (2 letters)
-        'vat_number' => 'NL853848932B01',            // VAT number
+        'vat_number' => 'NL000099995B01',            // VAT number, invented, passes the 11 check
         'additional_street' => null,                // Optional: additional address line
     ],
 
     // Customer information
     'customer' => [
-        'vat_number' => '853848932B01',              // Customer VAT number without country code
+        'vat_number' => '001234560B01',              // Customer VAT number without country code, invented
         'endpoint_id' => 'RSSMRA85M01H501Z',         // Geldig Italiaans Codice Fiscale formaat
         'endpoint_scheme' => '0210',                // 0210 for VAT
         'party_id' => 'CUST-'.uniqid(),           // Internal reference
-        'name' => 'ARVID.NL B.V.',                  // Company name
+        'name' => 'Voorbeeld Klant BV',             // Company name, invented
         'street' => 'Klantstraat 123',              // Street + number
         'postal_code' => '1234 AB',                 // Postal code
         'city' => 'Amsterdam',                      // City
         'country' => 'NL',                          // Country code (2 letters)
         'additional_street' => 'Tweede verdieping', // Optional: additional address line
-        'registration_number' => '85384893',         // KVK nummer (8 cijfers) zonder landcode
+        'registration_number' => '12345678',         // KVK nummer (8 cijfers) zonder landcode, verzonnen
         'contact_name' => 'John Doe',               // Contact person name
         'contact_phone' => '+31 20 123 4567',       // Contact phone number
         'contact_email' => 'john.doe@example.com',  // Contact email
@@ -88,12 +88,12 @@ $invoice = [
         'date' => date('Y-m-d', strtotime('+1 day')), // Leveringsdatum (morgen)
         'location_id' => 'DELIVERY-'.uniqid(),     // Uniek ID voor de leveringslocatie
         'location_scheme' => '0088',                 // 0088 = GLN
-        'street' => 'Aambeeld 20',              // Straatnaam
+        'street' => 'Voorbeeldweg 2',              // Straatnaam
         'additional_street' => 'Tav. Ontvangst',     // Aanvullende straatinformatie
-        'city' => 'Medemblik',                       // Stad
+        'city' => 'Amsterdam',                       // Stad
         'postal_code' => '1011 AA',                  // Postcode
         'country' => 'NL',                           // Landcode (2 letters)
-        'party_name' => 'ARVID.NL B.V.',              // Naam ontvangende partij
+        'party_name' => 'Voorbeeld Klant BV',         // Naam ontvangende partij
     ],
 
     // Payment information
@@ -101,9 +101,9 @@ $invoice = [
         'means_code' => '30',                       // 30 = Credit transfer
         'means_name' => 'Credit transfer via SEPA', // Payment method description
         'payment_id' => 'INV-'.date('Y').'-123', // Payment reference
-        'account_iban' => 'NL32RABO0180732595',     // IBAN
-        'account_name' => 'Darvis ALU',             // Account holder name
-        'bic' => 'RABONL22',                        // BIC/SWIFT code
+        'account_iban' => 'NL91ABNA0417164300',     // IBAN, the standard example number
+        'account_name' => 'Voorbeeld Leverancier BV', // Account holder name
+        'bic' => 'ABNANL2A',                        // BIC/SWIFT code
         'channel_code' => 'IBAN',                   // Payment channel
         'due_date' => date('Y-m-d', strtotime('+30 days')), // Payment due date
         'terms' => [
