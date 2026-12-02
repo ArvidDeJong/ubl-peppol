@@ -48,8 +48,8 @@ $creditNote->addBillingReference('INV-2026-001', '2026-01-15');
 
 // 5. The parties, exactly as on an invoice.
 $creditNote->addAccountingSupplierParty(
-    '0681845662', '0208', '0681845662', 'My Belgian Company BV',
-    'Grote Markt 1', '1000', 'Brussel', 'BE', 'BE0681845662'
+    '0123456749', '0208', '0123456749', 'My Belgian Company BV',
+    'Grote Markt 1', '1000', 'Brussel', 'BE', 'BE0123456749'
 );
 $creditNote->addAccountingCustomerParty(
     '0999000228', '0208', '0999000228', 'Customer Company NV',

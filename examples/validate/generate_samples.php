@@ -145,7 +145,7 @@ function belgianParties(UblBeBis3Service $ubl): UblBeBis3Service
 {
     return $ubl
         ->addAccountingSupplierParty(
-            '0681845662', '0208', '0681845662', 'Voorbeeld Leverancier BV', 'Grote Markt 1', '1000', 'Brussel', 'BE', 'BE0681845662'
+            '0123456749', '0208', '0123456749', 'Voorbeeld Leverancier BV', 'Grote Markt 1', '1000', 'Brussel', 'BE', 'BE0123456749'
         )
         ->addAccountingCustomerParty(
             '0999000228', '0208', '0999000228', 'Voorbeeld Klant NV', 'Kerkstraat 123', '2000', 'Antwerpen', 'BE',
