@@ -62,7 +62,7 @@ it('writes no description nobody asked for (BT-123)', function (UblNlBis3Service
 it('puts the embedded document in schema order, also when it is added after the parties', function (UblNlBis3Service|UblBeBis3Service $ubl) {
     $xml = $ubl
         ->addAdditionalDocumentReference('DOC-1')
-        ->addAccountingSupplierParty('0681845662', '0208', '0681845662', 'Supplier BV', 'Grote Markt 1', '1000', 'Brussel', 'BE', 'BE0681845662')
+        ->addAccountingSupplierParty('0123456749', '0208', '0123456749', 'Supplier BV', 'Grote Markt 1', '1000', 'Brussel', 'BE', 'BE0123456749')
         ->addEmbeddedDocument('INV-1', 'x', 'application/pdf', 'a.pdf')
         ->generateXml();
     $xpath = embeddedXpath($xml);

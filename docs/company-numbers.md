@@ -15,10 +15,10 @@ use Darvis\UblPeppol\CompanyRegistrationService;
 
 $service = new CompanyRegistrationService();
 
-$result = $service->validate('0681.845.662', 'BE');
+$result = $service->validate('0123.456.749', 'BE');
 
 if ($result['valid']) {
-    $number = $result['formatted'];   // "0681845662"
+    $number = $result['formatted'];   // "0123456749"
 } else {
     $message = $result['error'];      // for example "Invalid checksum. KBO number failed mod97 validation."
 }
@@ -31,7 +31,7 @@ The arguments are the number first, then the two-letter country code. Spaces, do
 | Country | `type` | Format | Checksum | Example |
 | --- | --- | --- | --- | --- |
 | `NL` | `KVK` | 8 digits | No | `12345678` |
-| `BE` | `KBO` | 10 digits | Yes: the last two digits are 97 minus (the first eight digits modulo 97) | `0681845662` |
+| `BE` | `KBO` | 10 digits | Yes: the last two digits are 97 minus (the first eight digits modulo 97) | `0123456749` |
 | `LU` | `RCS` | 1 letter and 6 digits | No | `B123456` |
 | `FR` | `SIREN` or `SIRET` | 9 digits (SIREN) or 14 digits (SIRET) | No | `732829320`, `73282932000074` |
 | `DE` | `HRA` or `HRB` | `HRA` or `HRB` and 1 to 6 digits, space optional | No | `HRB 12345` |

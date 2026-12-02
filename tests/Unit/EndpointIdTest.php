@@ -34,12 +34,12 @@ it('accepts an OIN of 20 digits and refuses a shorter one (PEPPOL-COMMON-R055)',
 it('accepts a Belgian enterprise number with a BE prefix, dots or the old 9 digits (PEPPOL-COMMON-R043)', function (string $number) {
     $endpoint = EndpointId::belgianEnterpriseNumber($number);
 
-    expect($endpoint->id)->toBe('0681845662')
+    expect($endpoint->id)->toBe('0123456749')
         ->and($endpoint->schemeId)->toBe('0208');
-})->with(['0681845662', 'BE0681845662', '0681.845.662', '681845662']);
+})->with(['0123456749', 'BE0123456749', '0123.456.749', '123456749']);
 
 it('refuses a Belgian enterprise number that fails the mod 97 check instead of making one up (PEPPOL-COMMON-R043)', function () {
-    expect(fn () => EndpointId::belgianEnterpriseNumber('0681845663'))
+    expect(fn () => EndpointId::belgianEnterpriseNumber('0123456748'))
         ->toThrow(InvalidArgumentException::class, 'PEPPOL-COMMON-R043');
 });
 
@@ -87,9 +87,9 @@ it('prefers the KvK number for a Dutch party, then the VAT number, then the GLN'
 });
 
 it('reads the enterprise number of a Belgian party from its VAT number', function () {
-    $endpoint = EndpointId::for('BE', vat: 'BE 0681.845.662');
+    $endpoint = EndpointId::for('BE', vat: 'BE 0123.456.749');
 
-    expect($endpoint->id)->toBe('0681845662')
+    expect($endpoint->id)->toBe('0123456749')
         ->and($endpoint->schemeId)->toBe('0208');
 });
 

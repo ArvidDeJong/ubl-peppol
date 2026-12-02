@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.14.1] - 2026-12-02
+
+### Changed
+- The Belgian enterprise number in the examples, the documentation, the sample documents and the tests is invented (`0123456749`, which passes the mod 97 check). It was the number of a real company. `CompanyRegistrationService::getSupportedCountries()` gives the new number as its example for Belgium. What you do: nothing, unless you used the example number in your own tests.
+
 ## [1.14.0] - 2026-12-02
 
 **The Dutch builder now writes the description you pass to `addAdditionalDocumentReference()`**, so the generated XML changes for a caller who passes one and this is a minor release. Two additions help a host app write an endpoint and a PDF attachment without code of its own. The new sample documents pass the official OpenPEPPOL rules, release 2026.5, offline, at Ecosio and at the Dutch Peppol authority.
@@ -504,7 +509,8 @@ _Never released on its own; these changes are part of the next release._
 - Laravel Service Provider
 - Example code
 
-[Unreleased]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.14.0...HEAD
+[Unreleased]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.14.1...HEAD
+[1.14.1]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.13.0...v1.14.0
 [1.13.0]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.12.0...v1.13.0
 [1.12.0]: https://github.com/ArvidDeJong/ubl-peppol/compare/v1.11.1...v1.12.0

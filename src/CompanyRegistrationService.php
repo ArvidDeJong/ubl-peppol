@@ -230,7 +230,7 @@ class CompanyRegistrationService
                 'type' => 'KBO',
                 'type_name' => 'Kruispuntbank van Ondernemingen',
                 'format' => '10 digits with mod97 checksum',
-                'example' => '0681845662',
+                'example' => '0123456749',
             ],
             'LU' => [
                 'name' => 'Luxembourg',

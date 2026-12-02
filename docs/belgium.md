@@ -44,15 +44,15 @@ $ubl->addBuyerReference('CLIENT-001');
 
 // You, the supplier.
 $ubl->addAccountingSupplierParty(
-    '0681845662',               // endpointId: your enterprise number, 10 digits
+    '0123456749',               // endpointId: your enterprise number, 10 digits
     '0208',                     // endpointSchemeID: 0208 means "Belgian enterprise number"
-    '0681845662',               // partyId
+    '0123456749',               // partyId
     'My Belgian Company BV',    // name
     'Grote Markt 1',            // street
     '1000',                     // postalCode
     'Brussel',                  // city
     'BE',                       // country
-    'BE0681845662'              // vatNumber, with the BE prefix
+    'BE0123456749'              // vatNumber, with the BE prefix
 );
 
 // Your customer.
@@ -113,7 +113,7 @@ echo 'Saved invoice-be.xml'.PHP_EOL;
 
 ## Scheme ID 0208: the enterprise number
 
-`0208` is the scheme for the Belgian enterprise number (KBO in Dutch, BCE in French). It has ten digits. They are the digits of the Belgian VAT number, so for VAT number `BE0681845662` the endpoint is `0681845662`. Pass the endpoint **without** `BE` and the `vatNumber` argument **with** `BE`.
+`0208` is the scheme for the Belgian enterprise number (KBO in Dutch, BCE in French). It has ten digits. They are the digits of the Belgian VAT number, so for VAT number `BE0123456749` the endpoint is `0123456749`. Pass the endpoint **without** `BE` and the `vatNumber` argument **with** `BE`.
 
 `CompanyRegistrationService` checks the checksum of an enterprise number; see [Company numbers](company-numbers.md).
 
