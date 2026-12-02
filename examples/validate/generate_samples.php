@@ -16,6 +16,7 @@
 
 require_once __DIR__.'/../../vendor/autoload.php';
 
+use Darvis\UblPeppol\Identifiers\EndpointId;
 use Darvis\UblPeppol\UblBeBis3Service;
 use Darvis\UblPeppol\UblNlBis3Service;
 use Darvis\UblPeppol\Validation\InvoiceValidationResult;
@@ -292,6 +293,40 @@ foreach ($amounts['lines'] as $line) {
 $cases['nl-invoice-reverse-charge.xml'] = $ubl;
 
 // Write and check
+// Dutch invoice with the invoice PDF embedded (BG-24, BT-125) and the customer endpoint from
+// EndpointId::for(): the KvK number of the customer under 0106
+$amounts = sampleAmounts($nl['lines']);
+$customerEndpoint = EndpointId::for('NL', registration: $nl['customer']['registration_number'], vat: $nl['customer']['vat_number']);
+$nlEmbedded = $nl;
+$nlEmbedded['customer']['endpoint_id'] = $customerEndpoint->id;
+$nlEmbedded['customer']['endpoint_scheme'] = $customerEndpoint->schemeId;
+$ubl = dutchInvoice($nlEmbedded, 'SAMPLE-NL-005')
+    ->addEmbeddedDocument('SAMPLE-NL-005', "%PDF-1.4\n%%EOF\n", 'application/pdf', 'SAMPLE-NL-005.pdf', 'Invoice')
+    ->addTaxTotal($amounts['tax'])
+    ->addLegalMonetaryTotal($amounts['totals'], 'EUR');
+foreach ($amounts['lines'] as $line) {
+    $ubl->addInvoiceLine($line);
+}
+$cases['nl-invoice-embedded-pdf.xml'] = $ubl;
+
+// Belgian invoice with the invoice PDF embedded after the parties: the builder puts it in front of them
+$amounts = sampleAmounts($be['lines']);
+$ubl = (new UblBeBis3Service)
+    ->createDocument()
+    ->addInvoiceHeader('SAMPLE-BE-005', $be['header']['issue_date'], $be['header']['due_date'])
+    ->addBuyerReference($be['header']['buyer_reference'])
+    ->addOrderReference($be['header']['order_reference']);
+belgianParties($ubl)
+    ->addEmbeddedDocument('SAMPLE-BE-005', "%PDF-1.4\n%%EOF\n", 'application/pdf', 'SAMPLE-BE-005.pdf', 'Invoice')
+    ->addPaymentMeans('30', 'Credit transfer', 'SAMPLE-BE-005', 'BE68539007547034', 'Voorbeeld Leverancier BV', 'BBRUBEBB')
+    ->addPaymentTerms('Payment within 30 days')
+    ->addTaxTotal($amounts['tax'])
+    ->addLegalMonetaryTotal($amounts['totals'], 'EUR');
+foreach ($amounts['lines'] as $line) {
+    $ubl->addInvoiceLine($line);
+}
+$cases['be-invoice-embedded-pdf.xml'] = $ubl;
+
 $out = __DIR__.'/out';
 if (! is_dir($out) && ! mkdir($out, 0777, true)) {
     fwrite(STDERR, "Could not create {$out}\n");

@@ -95,6 +95,8 @@ Every line, discount, charge and VAT breakdown row carries a category (`tax_cate
 ## VAT and company numbers
 
 - `ViesService::checkVat($countryCode, $number)` and `checkFullVatNumber($fullVatNumber)` ask the European VIES service through SOAP, so they need the `soap` extension. A "valid" answer means the number exists at that moment; it does not prove it belongs to the party you are invoicing. When VIES cannot answer, the result is also `'valid' => false`, with a message in `error`: `error === null` means VIES said the number does not exist, anything else means unknown. Never block an invoice on an unknown.
+- `Identifiers\EndpointId::for($country, registration: $kvk, vat: $vat, gln: $gln)` gives the electronic address of a party (BT-34, BT-49) with its EAS scheme: the KvK number under 0106 or the Belgian enterprise number under 0208 (also read from a Belgian VAT number), then the VAT number under the VAT scheme of the country (9944 for the Netherlands, 9930 for Germany), then the GLN under 0088. Every factory checks the PEPPOL format rule of its scheme (PEPPOL-COMMON-R054, R043, R040, R056-1) and throws naming it; `tryFor()` returns null instead and fills `$reasons`. Never fill the endpoint with a padded, cut or generated number.
+- `addEmbeddedDocument($id, $content, $mimeCode, $filename, $description)` embeds a file, such as the invoice PDF, as an additional supporting document (BG-24, BT-125) in schema order on both builders. Pass the raw file; the builder encodes it.
 - `CompanyRegistrationService::validate($number, $countryCode)` checks the format of a registration number such as the Dutch KvK number or the Belgian ondernemingsnummer. `getSupportedCountries()` lists what it knows.
 
 ## The Laravel layer
